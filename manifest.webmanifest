@@ -1,8 +1,8 @@
 {
-  "id": "./beta",
-  "name": "KelimeLab Beta — İngilizce Öğren",
-  "short_name": "KelimeLab Beta",
-  "description": "KelimeLab deneysel test sürümü",
+  "id": "./",
+  "name": "KelimeLab — İngilizce Öğren",
+  "short_name": "KelimeLab",
+  "description": "Kelime kartları, gramer dersleri ve sınavlar",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
