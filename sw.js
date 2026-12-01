@@ -1,5 +1,5 @@
-const CACHE='kelimelab-pwa-v150-stable';
-const ASSETS=['./','./index.html','./stability-v150.js','./cards-data.js','./grammar-data.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='kelimelab-pwa-v151-cloud';
+const ASSETS=['./','./index.html','./stability-v150.js','./cloud-v151.js','./cards-data.js','./grammar-data.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})));}catch(e){await caches.delete(CACHE);throw e;}})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('kelimelab-pwa-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{const req=event.request;const url=new URL(req.url);if(req.method!=='GET'||url.origin!==self.location.origin)return;const asset=ASSETS.find(p=>new URL(p,self.registration.scope).href===url.href);if(req.mode==='navigate'||asset){event.respondWith((async()=>{const cache=await caches.open(CACHE);const response=await cache.match(req.mode==='navigate'?'./index.html':asset);return response||Response.error();})());}});

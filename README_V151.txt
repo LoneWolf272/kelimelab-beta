@@ -1,0 +1,1 @@
+v151 deneme: Google ve yerel misafir modu. Google hesapları ayrı IndexedDB kullanır; eski ilerleme misafir modunda korunur, hesap aktarımı otomatik değildir. Firebase yetkili alan adını kontrol edin. Bulut kayıtları syncV151 ve syncV151Chunks altında; BetaLab kayıtları değiştirilmez. Gerçek Firebase/iOS testi yapılmadı.
