@@ -1,4 +1,4 @@
-const CACHE='kelimelab-pwa-v154-cloud';
+const CACHE='kelimelab-pwa-v155-cloud';
 const ASSETS=['./','./index.html','./stability-v150.js','./cloud-v151.js','./cards-data.js','./grammar-data.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);try{await cache.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})));}catch(e){await caches.delete(CACHE);throw e;}})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('kelimelab-pwa-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
