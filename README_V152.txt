@@ -1,0 +1,1 @@
+v152: BetaLab giriş tasarımı, bağımsız Profil dialogu, hesap bilgileri ve mevcut istatistikler. Firebase ve kayıt yolları değişmedi. Apple giriş düğmesi pasif (yakında). Tarayıcı ve gerçek Firebase testi yapılmadı.
