@@ -4,7 +4,7 @@
  window.addEventListener('error',e=>{api.log('error',e.message||('Kaynak yüklenemedi: '+(e.target&&e.target.getAttribute&&e.target.getAttribute('src')||'bilinmiyor')));if(!api.ready&&e.message)api.bootError=true;},true);
  window.addEventListener('unhandledrejection',e=>{api.log('promise',e.reason&&e.reason.message||e.reason);});
  function flush(){if(window.klStorage)window.klStorage.flush().catch(e=>api.log('flush',e.message));}
- function resume(){if(!api.ready&&document.readyState==='complete'&&performance.now()>30000)api.recover('Yükleme tamamlanamadı. Yeniden açmayı deneyebilirsin.');else if(api.ready){flush();if(!document.querySelector('header nav'))api.recover('Uygulama görünümü yüklenemedi.');}}
+ function resume(){if(!api.ready&&api.stage!=='Giriş seçimi'&&document.readyState==='complete'&&performance.now()>30000)api.recover('Yükleme tamamlanamadı. Yeniden açmayı deneyebilirsin.');else if(api.ready){flush();if(!document.querySelector('header nav'))api.recover('Uygulama görünümü yüklenemedi.');}}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else resume();});window.addEventListener('pagehide',flush);window.addEventListener('pageshow',resume);
- window.addEventListener('load',()=>{setTimeout(()=>{if(!api.ready){api.log('watchdog','Başlatma tamamlanmadı');api.recover('Yükleme tamamlanamadı. Verilerin silinmedi.');}},30000);});
+ window.addEventListener('load',()=>{setTimeout(()=>{if(!api.ready&&api.stage!=='Giriş seçimi'&&api.stage!=='Oturum'){api.log('watchdog','Başlatma tamamlanmadı');api.recover('Yükleme tamamlanamadı. Verilerin silinmedi.');}},30000);});
 })();
